@@ -1,5 +1,22 @@
 # KRECK MicroLearn (local_kreck) Changelog
 
+## 2026112208 / v0.3.1 — Data & Backups: scheduled off-site copies, direct download, optional encryption
+
+- New admin page **Site administration > Plugins > Local plugins > KRECK Data & Backups** (capability
+  `local/kreck:managebackups`, not granted to any role by default; site administrators have it implicitly).
+- Schedule (manual, every N minutes/hours/days, daily, weekly, monthly, cron) a snapshot of the database
+  (`mariadb-dump`/`mysqldump`/`pg_dump`, with a pure-PHP fallback) and moodledata files, send it to a local/NAS/SAN
+  mount, an S3-compatible bucket (AWS, Backblaze B2, Wasabi, DigitalOcean, Cloudflare R2, MinIO, ...), SFTP, FTP/FTPS or
+  WebDAV, and apply retention (newest N / days / weekly / monthly). Download any kept snapshot or a one-off database dump
+  directly. A token-protected pull endpoint lets a NAS or backup tool fetch the latest snapshot.
+- Encryption is optional and on by default once a recovery key exists. The key is generated once in the administrator's
+  browser (WebCrypto RSA-OAEP); the site stores only the public half. A downloadable Restore Kit decrypts offline.
+- Scheduled task `Run due KRECK backups` (every 5 minutes) and ad-hoc task for "Run now" when no CLI is available;
+  `local/kreck/cli/backup.php` for manual runs. Destination secrets are stored with Moodle's `\core\encryption`.
+- Four new tables (`local_kreck_bkjob`, `_bkdest`, `_bkrun`, `_bkset`); privacy metadata declares the external location.
+- Fix: a fresh install of the plugin no longer fails creating the KRECK Parent role (capabilities are registered first).
+- The shared library lives in `local/kreck/kreckbackup/` (byte-identical to the one in the KRECK Bridge SMS module).
+
 ## 2026112207 — SMS events mirrored 1:1 into the LMS calendar; searchable fields; BWP default
 
 - New web service `local_kreck_sync_events` (needs `local/kreck:manage`): the SMS pushes a batch of
