@@ -443,3 +443,13 @@ $string['seed_pickclass'] = 'Choose a class — or type a new one';
 $string['seed_picktopic'] = 'Choose a topic — or type a new one';
 $string['seed_badcurrency'] = 'Choose a currency from the list.';
 $string['onb_pickbatch'] = 'Choose a batch to roll back';
+
+// Data & Backups.
+$string['kreck:managebackups'] = 'Manage KRECK data backups (schedule, destinations, download database and file copies)';
+$string['backupspage'] = 'KRECK Data & Backups';
+$string['backupstitle'] = 'Data & Backups';
+$string['taskrunscheduledbackups'] = 'Run due KRECK backups';
+$string['taskrunbackupnow'] = 'Run a KRECK backup now';
+$string['privacy:metadata:backup'] = 'KRECK Data & Backups can copy the whole site (database and files) to a destination chosen by an administrator, optionally encrypted.';
+$string['privacy:metadata:backup:data'] = 'The complete database and file store of this site, including personal data of every user.';
+

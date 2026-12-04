@@ -275,5 +275,37 @@ function xmldb_local_kreck_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026112207, 'local', 'kreck');
     }
 
+    if ($oldversion < 2026112208) {
+        // Data & Backups: four JSON tables (jobs, destinations, run history, settings). Idempotent.
+        $dbman = $DB->get_manager();
+        $make = function (string $name, array $extra = []) use ($dbman) {
+            $t = new xmldb_table($name);
+            if ($dbman->table_exists($t)) {
+                return;
+            }
+            $t->add_field('id', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, XMLDB_SEQUENCE);
+            foreach ($extra as $f) {
+                $t->add_field(...$f);
+            }
+            $t->add_key('primary', XMLDB_KEY_PRIMARY, ['id']);
+            $dbman->create_table($t);
+        };
+        $make('local_kreck_bkjob', [['data', XMLDB_TYPE_TEXT, null, null, XMLDB_NOTNULL]]);
+        $make('local_kreck_bkdest', [['data', XMLDB_TYPE_TEXT, null, null, XMLDB_NOTNULL]]);
+        $make('local_kreck_bkrun', [['jobid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0'], ['data', XMLDB_TYPE_TEXT, null, null, XMLDB_NOTNULL]]);
+        $make('local_kreck_bkset', [['name', XMLDB_TYPE_CHAR, '64', null, XMLDB_NOTNULL], ['value', XMLDB_TYPE_TEXT]]);
+        $idx = new xmldb_index('jobid', XMLDB_INDEX_NOTUNIQUE, ['jobid']);
+        $rt = new xmldb_table('local_kreck_bkrun');
+        if (!$dbman->index_exists($rt, $idx)) {
+            $dbman->add_index($rt, $idx);
+        }
+        $idx = new xmldb_index('name', XMLDB_INDEX_UNIQUE, ['name']);
+        $st = new xmldb_table('local_kreck_bkset');
+        if (!$dbman->index_exists($st, $idx)) {
+            $dbman->add_index($st, $idx);
+        }
+        upgrade_plugin_savepoint(true, 2026112208, 'local', 'kreck');
+    }
+
     return true;
 }

@@ -107,6 +107,12 @@ class provider implements
             'payload' => 'privacy:metadata:local_kreck_sync_event:payload',
         ], 'privacy:metadata:local_kreck_sync_event');
 
+        $collection->add_external_location_link(
+            'kreck_backup_destination',
+            ['data' => 'privacy:metadata:backup:data'],
+            'privacy:metadata:backup'
+        );
+
         return $collection;
     }
 

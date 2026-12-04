@@ -69,4 +69,13 @@ $capabilities = [
         'contextlevel' => CONTEXT_USER,
         'archetypes' => [],
     ],
+
+    // Data & Backups: configure schedules and destinations, run, and download database/file copies.
+    // Granted to nobody by archetype: site administrators have it implicitly; a role must be given it deliberately.
+    'local/kreck:managebackups' => [
+        'captype' => 'write',
+        'riskbitmask' => RISK_PERSONAL | RISK_CONFIG | RISK_XSS,
+        'contextlevel' => CONTEXT_SYSTEM,
+        'archetypes' => [],
+    ],
 ];

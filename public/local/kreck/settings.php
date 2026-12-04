@@ -173,6 +173,14 @@ $ADMIN->add('localplugins', new admin_externalpage(
     'local/kreck:manage'
 ));
 
+// Data & Backups: scheduled off-site copies, direct download, optional encryption.
+$ADMIN->add('localplugins', new admin_externalpage(
+    'local_kreck_backups',
+    get_string('backupspage', 'local_kreck'),
+    new moodle_url('/local/kreck/backups.php'),
+    'local/kreck:managebackups'
+));
+
 // Smart importer (map any spreadsheet).
 $ADMIN->add('localplugins', new admin_externalpage(
     'local_kreck_import',
