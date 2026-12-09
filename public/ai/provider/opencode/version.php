@@ -25,7 +25,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'aiprovider_opencode';
-$plugin->version = 2026120900;
+$plugin->version = 2026120901;
 $plugin->requires = 2026100200;
 $plugin->maturity = MATURITY_ALPHA;
-$plugin->release = '0.1.0';
+$plugin->release = '0.2.0';

@@ -14,8 +14,11 @@ KRECK AI Assistant uses.
 3. **Add the provider.** *Site administration > General > AI > AI providers > Create a new provider instance*.
    Choose **OpenCode**, give the instance a name, paste the key, press *Create instance*.
 4. **Enable it.** Press *Enable* next to the new instance in the list (Moodle creates instances switched off).
-5. **Optional:** use *Settings* beside an action to pick another model, the maximum reply length, or the system
-   instruction. The default model is Claude Haiku 5.5. Any other OpenCode model ID can be typed in as "Custom".
+5. **Optional: choose a model.** Use *Settings* beside an action. The **AI model** list is read live from OpenCode and
+   grouped as *Recommended*, *Other paid models* and *Free tier*, with prices per 1M tokens. Pick *Custom model ID*
+   to type any other ID. Press **Test this model** to send one tiny request and see in plain words whether the key and
+   model work, before saving. You can also set the maximum reply length and system instruction there.
+   **The default is NOT free**: it is the paid Claude Haiku 5.5 (about $0.10 in / $0.50 out per 1M tokens).
 6. Turn on the AI features that use it (for the KRECK assistant: *Site administration > Plugins > Local plugins > KRECK >
    AI Assistant*).
 
@@ -36,7 +39,10 @@ KRECK AI Assistant uses.
   that keep requests, use them for training, or log them. Pick a paid model and read
   <https://opencode.ai/docs/zen#privacy>: for example, OpenAI and Anthropic models are retained by those providers
   for 30 days; most open models are zero-retention.
-- **Free-tier models do not work from Moodle**: OpenCode answers HTTP 403 for them outside the OpenCode app.
+- **Free-tier models probably do not work from Moodle.** OpenCode's documentation says they are only available inside
+  the OpenCode app and answer HTTP 403 elsewhere, even with a key. They are listed (marked "free tier") so you can try
+  them with *Test this model*; this has not been verified with a real key.
+- The model list is cached for an hour. If OpenCode cannot be reached, a built-in short list of paid models is shown.
 - **Go plan** is designed for coding agents and has its own limits; the pay-as-you-go plan is the default and
   recommended for a school site.
 - The API key is stored in the Moodle database, like every other AI provider's key.
@@ -45,4 +51,4 @@ KRECK AI Assistant uses.
 
 ## Tests
 
-`vendor/bin/phpunit --testsuite aiprovider_opencode_testsuite` (uses a mocked HTTP client; no key or network needed).
+`vendor/bin/phpunit --testsuite aiprovider_opencode_testsuite` (41 tests; uses a mocked HTTP client; no key or network needed).

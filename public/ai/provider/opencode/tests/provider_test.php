@@ -105,6 +105,9 @@ final class provider_test extends \advanced_testcase {
 
     public function test_settings_form_is_offered_for_text_actions_only(): void {
         $this->resetAfterTest();
+        // No network in tests: the model list falls back to the built-in one.
+        $this->get_mocked_http_client()['mock']->append(new \GuzzleHttp\Psr7\Response(500));
+        \cache::make('aiprovider_opencode', 'models')->purge();
         foreach (provider::get_action_list() as $action) {
             $this->assertInstanceOf(
                 form\action_text_form::class,
@@ -118,7 +121,9 @@ final class provider_test extends \advanced_testcase {
         $sm = get_string_manager();
         foreach (['pluginname', 'apikey', 'apikey_help', 'plan', 'plan_help', 'plan_payg', 'plan_go', 'endpoint', 'endpoint_help',
                 'model', 'model_help', 'custommodel', 'maxtokens', 'maxtokens_help', 'systeminstruction',
-                'systeminstruction_help', 'invalidmaxtokens', 'error_402hint', 'error_403hint', 'error_emptyreply',
+                'systeminstruction_help', 'invalidmaxtokens', 'testmodel', 'test_ok', 'test_401', 'test_402', 'test_403', 'test_free',
+                'test_429', 'test_model', 'test_nomodel', 'test_noprovider', 'test_other', 'modelfree', 'modelprice',
+                'modelgroup_recommended', 'modelgroup_paid', 'modelgroup_free', 'modelgroup_other', 'cachedef_models', 'error_402hint', 'error_403hint', 'error_emptyreply',
                 'error_truncated', 'privacy:metadata',
                 'privacy:metadata:aiprovider_opencode:externalpurpose', 'privacy:metadata:aiprovider_opencode:model',
                 'privacy:metadata:aiprovider_opencode:prompttext', 'privacy:metadata:aiprovider_opencode:userid'] as $id) {

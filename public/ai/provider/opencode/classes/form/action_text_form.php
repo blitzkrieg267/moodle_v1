@@ -42,10 +42,14 @@ class action_text_form extends action_settings_form {
         $mform->addElement('header', 'generalsettingsheader', get_string('general', 'core'));
 
         // Model: a short list, or any model id typed in.
-        $models = ['custom' => get_string('custom', 'core_form')] + helper::get_models();
         $current = $actionconfig['model'] ?? helper::DEFAULTMODEL;
-        $default = array_key_exists($current, $models) ? $current : 'custom';
-        $mform->addElement('select', 'modeltemplate', get_string('model', 'aiprovider_opencode'), $models);
+        $default = helper::is_listed($current) ? $current : 'custom';
+        $mform->addElement(
+            'selectgroups',
+            'modeltemplate',
+            get_string('model', 'aiprovider_opencode'),
+            helper::get_model_groups()
+        );
         $mform->setType('modeltemplate', PARAM_TEXT);
         $mform->setDefault('modeltemplate', $default);
         $mform->addHelpButton('modeltemplate', 'model', 'aiprovider_opencode');
@@ -54,6 +58,11 @@ class action_text_form extends action_settings_form {
         $mform->setType('custommodel', PARAM_TEXT);
         $mform->setDefault('custommodel', $default === 'custom' ? $current : '');
         $mform->hideIf('custommodel', 'modeltemplate', 'neq', 'custom');
+
+        // "Test this model": a button that does not save, plus a place for the result.
+        $mform->registerNoSubmitButton('testmodel');
+        $mform->addElement('submit', 'testmodel', get_string('testmodel', 'aiprovider_opencode'), [], false);
+        $mform->addElement('static', 'testresult', '', '');
 
         $mform->addElement('text', 'maxtokens', get_string('maxtokens', 'aiprovider_opencode'), 'maxlength="6" size="6"');
         $mform->setType('maxtokens', PARAM_INT);
@@ -80,6 +89,34 @@ class action_text_form extends action_settings_form {
         $mform->setType('provider', PARAM_TEXT);
         $mform->addElement('hidden', 'providerid', $this->_customdata['providerid'] ?? 0);
         $mform->setType('providerid', PARAM_INT);
+    }
+
+    #[\Override]
+    public function definition_after_data() {
+        $mform = $this->_form;
+        if ($this->no_submit_button_pressed() && $mform->elementExists('testresult')) {
+            $mform->getElement('testresult')->setText($this->run_test());
+        }
+        parent::definition_after_data();
+    }
+
+    /**
+     * Run the connection test with the model currently chosen in the form.
+     *
+     * @return string HTML for the result.
+     */
+    private function run_test(): string {
+        global $USER;
+        $providerid = (int) ($this->_customdata['providerid'] ?? 0);
+        $providers = $providerid ? \core\di::get(\core_ai\manager::class)->get_provider_instances(['id' => $providerid]) : [];
+        $provider = reset($providers);
+        if (!$provider instanceof \aiprovider_opencode\provider || !$provider->is_provider_configured()) {
+            return \html_writer::div(get_string('test_noprovider', 'aiprovider_opencode'), 'alert alert-warning');
+        }
+        $template = optional_param('modeltemplate', '', PARAM_TEXT);
+        $model = $template === 'custom' ? optional_param('custommodel', '', PARAM_TEXT) : $template;
+        $result = \aiprovider_opencode\connection_test::run($provider, $model, (int) $USER->id);
+        return \html_writer::div(s($result['message']), 'alert ' . ($result['ok'] ? 'alert-success' : 'alert-danger'));
     }
 
     #[\Override]

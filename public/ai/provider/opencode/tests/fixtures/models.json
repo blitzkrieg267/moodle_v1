@@ -1,0 +1,221 @@
+{
+ "object": "list",
+ "data": [
+  {
+   "id": "big-pickle",
+   "object": "model",
+   "name": "Big Pickle",
+   "type": "chat",
+   "cost": {
+    "text": {
+     "input": {
+      "price": 0,
+      "cache": {
+       "read": 0,
+       "write": 0
+      }
+     },
+     "output": {
+      "price": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "deepseek-v4.1-flash-free",
+   "object": "model",
+   "name": "DeepSeek V4.1 Flash Free",
+   "type": "chat",
+   "cost": {
+    "text": {
+     "input": {
+      "price": 0,
+      "cache": {
+       "read": 0
+      }
+     },
+     "output": {
+      "price": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "claude-haiku-5-5",
+   "object": "model",
+   "name": "Claude Haiku 5.5",
+   "type": "chat",
+   "cost": {
+    "text": {
+     "input": {
+      "price": 0.1,
+      "cache": {
+       "read": 0.01,
+       "write": 0.125
+      },
+      "overrides": [
+       {
+        "when": {
+         "context": {
+          "gt": 100000
+         }
+        },
+        "price": 0.5,
+        "cache": {
+         "read": 0.05,
+         "write": 0.625
+        }
+       }
+      ]
+     },
+     "output": {
+      "price": 0.5,
+      "overrides": [
+       {
+        "when": {
+         "context": {
+          "gt": 100000
+         }
+        },
+        "price": 2.5
+       }
+      ]
+     }
+    },
+    "multipliers": [
+     {
+      "when": {
+       "batch": {
+        "equals": true
+       }
+      },
+      "factor": {
+       "text": 0.5
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "claude-sonnet-5-5",
+   "object": "model",
+   "name": "Claude Sonnet 5.5",
+   "type": "chat",
+   "cost": {
+    "text": {
+     "input": {
+      "price": 2,
+      "cache": {
+       "read": 0.1,
+       "write": 2.5
+      }
+     },
+     "output": {
+      "price": 10
+     }
+    },
+    "multipliers": [
+     {
+      "when": {
+       "batch": {
+        "equals": true
+       }
+      },
+      "factor": {
+       "text": 0.5
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "glm-5.3-flash",
+   "object": "model",
+   "name": "GLM-5.3-Flash",
+   "type": "chat",
+   "cost": {
+    "text": {
+     "input": {
+      "price": 0.15,
+      "cache": {
+       "read": 0.03
+      }
+     },
+     "output": {
+      "price": 0.5
+     }
+    }
+   }
+  },
+  {
+   "id": "gpt-image-2.5-sunburst",
+   "object": "model",
+   "name": "GPT Image 2.5 Sunburst",
+   "type": "image",
+   "cost": {
+    "text": {
+     "input": {
+      "price": 8
+     },
+     "output": {
+      "price": 30
+     }
+    },
+    "image": {
+     "input": {
+      "price": 8
+     },
+     "output": {
+      "unit": "image",
+      "price": 1
+     }
+    },
+    "multipliers": [
+     {
+      "when": {
+       "batch": {
+        "equals": true
+       }
+      },
+      "factor": {
+       "text": 0.5,
+       "image": 0.5
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "qwen3-embedding-8b",
+   "object": "model",
+   "name": "Qwen3 Embedding 8B",
+   "type": "embedding",
+   "cost": {
+    "text": {
+     "input": {
+      "price": 0.01
+     },
+     "output": {
+      "price": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "jev-1.14",
+   "object": "model",
+   "name": "Jev 1.14",
+   "type": "decision",
+   "cost": {
+    "text": {
+     "input": {
+      "price": 0.042
+     },
+     "output": {
+      "price": 0
+     }
+    }
+   }
+  }
+ ]
+}

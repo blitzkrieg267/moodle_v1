@@ -24,6 +24,24 @@
 
 $string['apikey'] = 'OpenCode API key';
 $string['apikey_help'] = 'Create a key in the <a href="https://opencode.ai/console" target="_blank">OpenCode Console</a> under Account > Personal API keys (or a service account key), after adding credits or subscribing to Go. A key that only needs to call models can be created with "Restricted" permissions and Models set to "Request". The key is stored in the site database.';
+$string['cachedef_models'] = 'The list of models OpenCode offers';
+$string['modelfree'] = 'free tier';
+$string['modelgroup_free'] = 'Free tier (OpenCode usually only allows these inside its own app; may keep or train on requests)';
+$string['modelgroup_other'] = 'Other';
+$string['modelgroup_paid'] = 'Other paid models';
+$string['modelgroup_recommended'] = 'Recommended';
+$string['modelprice'] = '${$a->in} in / ${$a->out} out per 1M tokens';
+$string['test_401'] = 'OpenCode rejected the API key. Check it was copied completely and has not been revoked.';
+$string['test_402'] = 'Your OpenCode workspace has no credit left, or has reached its budget. Add credit and try again.';
+$string['test_403'] = 'OpenCode refused the request (403). The key may not be allowed to call models. Create a key with "Models: Request" permission.';
+$string['test_free'] = 'OpenCode would not run the free model {$a->model} from Moodle (error {$a->code}). Free models are intended for the OpenCode app only. Choose a paid model instead.';
+$string['test_429'] = 'OpenCode says you are sending too many requests (429). Wait a moment and try again.';
+$string['test_model'] = 'OpenCode does not know the model "{$a->model}" or rejected the request ({$a->code}). Check the model ID. {$a->detail}';
+$string['test_nomodel'] = 'Choose a model first, or type a custom model ID.';
+$string['test_noprovider'] = 'Save the provider instance with its API key first, then test.';
+$string['test_ok'] = 'It works. {$a->model} replied: "{$a->reply}"';
+$string['test_other'] = 'The test failed (error {$a->code}): {$a->detail}';
+$string['testmodel'] = 'Test this model';
 $string['custommodel'] = 'Custom model ID';
 $string['endpoint'] = 'Custom endpoint (optional)';
 $string['endpoint_help'] = 'Leave empty. Only for a gateway or if OpenCode changes its address. Must start with https:// and accept OpenAI Chat Completions requests. The default for your plan is shown in the OpenCode documentation: https://opencode.ai/inference/openai/v1/chat/completions (pay-as-you-go) or https://opencode.ai/inference/go/openai/v1/chat/completions (Go).';
