@@ -78,4 +78,18 @@ $capabilities = [
         'contextlevel' => CONTEXT_SYSTEM,
         'archetypes' => [],
     ],
+
+    // Use the KRECK AI Assistant (chat). Which data it may reveal is decided in code per role,
+    // not by this capability: it only controls who sees the assistant at all.
+    'local/kreck:usechat' => [
+        'captype' => 'read',
+        'contextlevel' => CONTEXT_SYSTEM,
+        // Held at system level by every logged-in user (students hold their role in course contexts,
+        // so a 'student' default would never reach them here). The chat role gate in
+        // classes/chat/access.php decides what each person actually gets.
+        'archetypes' => [
+            'user' => CAP_ALLOW,
+            'manager' => CAP_ALLOW,
+        ],
+    ],
 ];

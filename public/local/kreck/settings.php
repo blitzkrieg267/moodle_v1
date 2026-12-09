@@ -137,6 +137,53 @@ if ($hassiteconfig) {
         0
     ));
 
+    // AI Assistant (chat). Off until an admin turns it on and has configured a core AI provider.
+    $settings->add(new admin_setting_heading(
+        'local_kreck/chatheading',
+        get_string('chatsettings', 'local_kreck'),
+        get_string('chatsettings_desc', 'local_kreck')
+    ));
+    $settings->add(new admin_setting_configcheckbox(
+        'local_kreck/chatenabled',
+        get_string('chatenabled', 'local_kreck'),
+        get_string('chatenabled_desc', 'local_kreck'),
+        0
+    ));
+    $settings->add(new admin_setting_configcheckbox(
+        'local_kreck/chatstudentsseefees',
+        get_string('chatstudentsseefees', 'local_kreck'),
+        get_string('chatstudentsseefees_desc', 'local_kreck'),
+        0
+    ));
+    $settings->add(new admin_setting_configtext(
+        'local_kreck/chatratelimit',
+        get_string('chatratelimit', 'local_kreck'),
+        get_string('chatratelimit_desc', 'local_kreck'),
+        30,
+        PARAM_INT
+    ));
+    $settings->add(new admin_setting_configtext(
+        'local_kreck/chatmaxturns',
+        get_string('chatmaxturns', 'local_kreck'),
+        get_string('chatmaxturns_desc', 'local_kreck'),
+        6,
+        PARAM_INT
+    ));
+    $settings->add(new admin_setting_configtext(
+        'local_kreck/chatmaxdata',
+        get_string('chatmaxdata', 'local_kreck'),
+        get_string('chatmaxdata_desc', 'local_kreck'),
+        12000,
+        PARAM_INT
+    ));
+    $settings->add(new admin_setting_configtextarea(
+        'local_kreck/chatextrainstructions',
+        get_string('chatextrainstructions', 'local_kreck'),
+        get_string('chatextrainstructions_desc', 'local_kreck'),
+        '',
+        PARAM_TEXT
+    ));
+
 }
 
 // Admin tool: seed sample KRECK data onto a learner (capability-gated, so a

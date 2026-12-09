@@ -119,6 +119,29 @@ $functions = [
         'capabilities' => 'local/kreck:manage',
         'services'    => ['local_kreck_service'],
     ],
+
+    // AI Assistant: session-only chat. 'services' is empty on purpose so it can be called only
+    // from a logged-in browser session (core ajax + sesskey), never with a web service token.
+    'local_kreck_chat_send' => [
+        'classname'   => 'local_kreck\\external\\chat_send',
+        'methodname'  => 'execute',
+        'description' => 'Send a message to the KRECK AI Assistant and get its role-scoped answer.',
+        'type'        => 'write',
+        'ajax'        => true,
+        'loginrequired' => true,
+        'capabilities' => 'local/kreck:usechat',
+        'services'    => [],
+    ],
+    'local_kreck_chat_clear' => [
+        'classname'   => 'local_kreck\\external\\chat_clear',
+        'methodname'  => 'execute',
+        'description' => 'Clear the current KRECK AI Assistant conversation.',
+        'type'        => 'write',
+        'ajax'        => true,
+        'loginrequired' => true,
+        'capabilities' => 'local/kreck:usechat',
+        'services'    => [],
+    ],
 ];
 
 $services = [

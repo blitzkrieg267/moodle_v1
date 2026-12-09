@@ -1,5 +1,24 @@
 # KRECK MicroLearn (local_kreck) Changelog
 
+## 2026112209 / v0.4.0-dev — AI Assistant, milestone 1: role-aware chat backbone (no UI yet)
+
+- New capability `local/kreck:usechat` (system context; default: Authenticated user and Manager). It only decides who may
+  reach the assistant; what each person can see is decided in code per chat role (`classes/chat/access.php`):
+  student (own data), admin/institution (school-wide, capability-checked); teachers and parents are recognised and told
+  the assistant is not available for their role yet.
+- Uses Moodle's built-in AI subsystem (`core_ai` `generate_text`): one planning call picks lookups from a role-filtered
+  allow-list, PHP runs them with the asker's own permissions, a second call writes the answer from that data only.
+  Model output is strictly validated (unknown/disallowed tools, unknown arguments and over-limit calls are dropped, with a
+  keyword fallback). The model never supplies a user id and never sees data it was not handed.
+- Checks core does not enforce server-side: AI provider available, AI usage policy accepted, hourly per-user limit.
+- Conversation history is kept in the login session only. An audit event (`chat_answered`) records who, role and which
+  lookups ran, never the question or answer.
+- New external functions `local_kreck_chat_send` / `local_kreck_chat_clear` (session only, no web service token).
+- New settings (off by default): enable, students may ask about fees, messages per hour, turns remembered, data budget,
+  extra guidance. First tool: `my_courses`; more lookups follow in the next milestones.
+- Note: Moodle's AI usage log stores the full prompt (including the data looked up) and the reply in plain text.
+- First PHPUnit tests in the plugin (`tests/chat/`), using a scripted fake AI provider.
+
 ## 2026112208 / v0.3.1 — Data & Backups: scheduled off-site copies, direct download, optional encryption
 
 - New admin page **Site administration > Plugins > Local plugins > KRECK Data & Backups** (capability

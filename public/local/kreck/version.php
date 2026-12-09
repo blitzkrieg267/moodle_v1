@@ -29,8 +29,8 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version   = 2026112208;        // YYYYMMDDXX.
+$plugin->version   = 2026112209;        // YYYYMMDDXX.
 $plugin->requires  = 2025041400;        // LMS 5.0 and up.
 $plugin->component = 'local_kreck';
 $plugin->maturity  = MATURITY_ALPHA;
-$plugin->release   = '0.3.1';
+$plugin->release   = '0.4.0-dev';
