@@ -26,6 +26,12 @@
   Course and student names typed by the user or model are resolved in PHP through visibility-filtered APIs; ambiguous
   names return a list instead of a guess. All text passed to the model is stripped of markup and entity-encoded
   look-alikes of the prompt's section tags.
+- Milestone 3, KRECK data from the SMS sync: `my_school_record` (own class, attendance, streak, struggle topics),
+  `my_fees` (only offered when "students may ask about fees" is on, and re-checked when run), and admin-only
+  `student_summary` (same rule as the KRECK summary page: site admin or `local/kreck:viewinstitution`),
+  `school_overview` (aggregates only: rates, counts, fee totals; optional single class) and `students_needing_attention`
+  (capped, worst-first list for low attendance or overdue/failed fees). Only named fields leave the plugin: guardian
+  contact, debit-order mandate reference and attendance notes/sources are never passed to the model.
 
 ## 2026112208 / v0.3.1 — Data & Backups: scheduled off-site copies, direct download, optional encryption
 

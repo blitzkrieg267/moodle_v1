@@ -48,6 +48,11 @@ class toolregistry {
             tools\student_grades::class,
             tools\due_soon::class,
             tools\upcoming_events::class,
+            tools\my_school_record::class,
+            tools\my_fees::class,
+            tools\student_summary::class,
+            tools\school_overview::class,
+            tools\students_needing_attention::class,
         ];
     }
 
