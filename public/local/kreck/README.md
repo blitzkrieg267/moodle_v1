@@ -30,7 +30,11 @@ clean API and web services so the school system, the mobile app and the
   and issue a least-privilege token for the sync and ping functions when
   connecting SMS.
 - **Capabilities** (`db/access.php`): `local/kreck:view`, `:manage`,
-  `:viewinstitution`.
+  `:viewinstitution`, `:usechat`.
+- **AI Assistant** (`classes/chat/`, `amd/src/chat.js`): a chat window that
+  answers questions from Moodle and KRECK data through Moodle's built-in AI
+  provider, limited per role (students see only their own data; administrators
+  see school-wide data). Off by default. See [docs/AI_ASSISTANT.md](docs/AI_ASSISTANT.md).
 - **Settings** (`settings.php`): enable toggle, default currency, attendance
   window, webhook URL and shared signing secret, and a school-level "fee status
   may gate app access" switch (off by default).
@@ -40,7 +44,7 @@ clean API and web services so the school system, the mobile app and the
 
 ## Install
 
-Installer label: **KRECK MicroLearn data** (`local_kreck`, release `0.2.9`).
+Installer label: **KRECK MicroLearn data** (`local_kreck`, release `0.4.0`).
 
 Upload the zip via **Site administration → Plugins → Install plugins**
 (type: *Local*), or drop the `kreck` folder into `‹moodleroot›/local/`, then run

@@ -450,6 +450,11 @@ $string['backupspage'] = 'KRECK Data & Backups';
 $string['backupstitle'] = 'Data & Backups';
 $string['taskrunscheduledbackups'] = 'Run due KRECK backups';
 $string['taskrunbackupnow'] = 'Run a KRECK backup now';
+$string['privacy:metadata:aiprovider'] = 'The AI Assistant sends each message to the AI provider this site has configured in Moodle (Site administration > General > AI). The provider\'s own terms and retention apply.';
+$string['privacy:metadata:aiprovider:question'] = 'The question the user typed.';
+$string['privacy:metadata:aiprovider:history'] = 'The user\'s recent questions and the assistant\'s answers in the current login session.';
+$string['privacy:metadata:aiprovider:data'] = 'Only the information needed to answer, looked up with the asking user\'s own permissions: for example their own courses, grades and feedback, due dates, school record and attendance. Administrators may also cause another student\'s grades, record or fee status to be sent when they ask about that student. Guardian contact details, debit-order mandate references and attendance notes are never sent.';
+$string['privacy:metadata:coreai'] = 'The AI Assistant uses Moodle\'s AI subsystem, which logs each request, including the full text sent to the provider (the question and the information looked up) and the reply, in plain text, and shows it in the AI usage report. The Assistant itself stores no chat data; its conversation memory lives in the login session and is discarded at logout.';
 $string['privacy:metadata:backup'] = 'KRECK Data & Backups can copy the whole site (database and files) to a destination chosen by an administrator, optionally encrypted.';
 $string['privacy:metadata:backup:data'] = 'The complete database and file store of this site, including personal data of every user.';
 

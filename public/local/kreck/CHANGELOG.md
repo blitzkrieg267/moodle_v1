@@ -1,6 +1,6 @@
 # KRECK MicroLearn (local_kreck) Changelog
 
-## 2026112209 / v0.4.0-dev — AI Assistant: role-aware chat for students and admins
+## 2026112210 / v0.4.0 — AI Assistant: role-aware chat for students and admins
 
 - New capability `local/kreck:usechat` (system context; default: Authenticated user and Manager). It only decides who may
   reach the assistant; what each person can see is decided in code per chat role (`classes/chat/access.php`):
@@ -41,6 +41,10 @@
   Moodle Babel/terser settings).
 - Fix found while testing in a browser: `due_soon` needs Moodle's calendar library loaded explicitly; without it the
   tool answered "unavailable" on pages that had not loaded it.
+- Milestone 5, documentation and privacy: `docs/AI_ASSISTANT.md` (set-up, what each role can ask, how the guardrails
+  work, logging, limits, troubleshooting, how to add a lookup or a role). The privacy metadata now declares the AI
+  provider as an external location (question, recent turns, looked-up data) and links Moodle's AI subsystem, which
+  logs prompts and replies in plain text. Privacy metadata tests added.
 
 ## 2026112208 / v0.3.1 — Data & Backups: scheduled off-site copies, direct download, optional encryption
 

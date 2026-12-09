@@ -113,6 +113,23 @@ class provider implements
             'privacy:metadata:backup'
         );
 
+        // AI Assistant: nothing is stored by this plugin (the conversation lives in the login session only), but each
+        // message is sent to the site's AI provider, and Moodle's own AI subsystem keeps a log of it.
+        $collection->add_external_location_link(
+            'kreck_ai_provider',
+            [
+                'question' => 'privacy:metadata:aiprovider:question',
+                'history' => 'privacy:metadata:aiprovider:history',
+                'data' => 'privacy:metadata:aiprovider:data',
+            ],
+            'privacy:metadata:aiprovider'
+        );
+        $collection->add_subsystem_link(
+            'core_ai',
+            [],
+            'privacy:metadata:coreai'
+        );
+
         return $collection;
     }
 
