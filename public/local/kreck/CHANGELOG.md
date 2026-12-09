@@ -18,6 +18,14 @@
   extra guidance. First tool: `my_courses`; more lookups follow in the next milestones.
 - Note: Moodle's AI usage log stores the full prompt (including the data looked up) and the reply in plain text.
 - First PHPUnit tests in the plugin (`tests/chat/`), using a scripted fake AI provider.
+- Milestone 2 lookups (students and admins): `find_courses` (catalogue, hidden courses excluded), `course_outline`
+  (only activities the user can see; restricted ones by name only; assignment/quiz dates), `my_grades` and admin-only
+  `student_grades` (through Moodle's own user grade report, so grade capabilities, group rules and "show grades" are
+  enforced by core; hidden grades and hidden activities are dropped; feedback converted to plain text), `due_soon`
+  (calendar action events: submitted work drops out) and `upcoming_events` (the user's own calendar sources).
+  Course and student names typed by the user or model are resolved in PHP through visibility-filtered APIs; ambiguous
+  names return a list instead of a guess. All text passed to the model is stripped of markup and entity-encoded
+  look-alikes of the prompt's section tags.
 
 ## 2026112208 / v0.3.1 — Data & Backups: scheduled off-site copies, direct download, optional encryption
 

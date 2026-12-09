@@ -42,6 +42,12 @@ class toolregistry {
     protected static function classes(): array {
         return [
             tools\my_courses::class,
+            tools\find_courses::class,
+            tools\course_outline::class,
+            tools\my_grades::class,
+            tools\student_grades::class,
+            tools\due_soon::class,
+            tools\upcoming_events::class,
         ];
     }
 
