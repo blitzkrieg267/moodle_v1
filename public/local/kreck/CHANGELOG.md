@@ -1,6 +1,6 @@
 # KRECK MicroLearn (local_kreck) Changelog
 
-## 2026112209 / v0.4.0-dev — AI Assistant, milestone 1: role-aware chat backbone (no UI yet)
+## 2026112209 / v0.4.0-dev — AI Assistant: role-aware chat for students and admins
 
 - New capability `local/kreck:usechat` (system context; default: Authenticated user and Manager). It only decides who may
   reach the assistant; what each person can see is decided in code per chat role (`classes/chat/access.php`):
@@ -32,6 +32,15 @@
   `school_overview` (aggregates only: rates, counts, fee totals; optional single class) and `students_needing_attention`
   (capped, worst-first list for low attendance or overdue/failed fees). Only named fields leave the plugin: guardian
   contact, debit-order mandate reference and attendance notes/sources are never passed to the model.
+- Milestone 4, the chat window: a floating **KRECK Assistant** button and drawer on normal pages (not login, print,
+  embedded, popup or maintenance pages; not for guests, unserved roles, when chat is off or no AI provider offers text
+  generation). Plain-text rendering only (no HTML from the model), Enter to send, Shift+Enter for a new line, Esc closes
+  and returns focus, polite live region for new answers, mobile bottom sheet, reduced-motion safe. Uses Moodle's own AI
+  usage policy dialog before first use. The conversation survives page changes in the same browser tab and is cleared
+  by **New chat** or when the login session ends. First AMD module in the plugin (`amd/build/chat.min.js` built with the
+  Moodle Babel/terser settings).
+- Fix found while testing in a browser: `due_soon` needs Moodle's calendar library loaded explicitly; without it the
+  tool answered "unavailable" on pages that had not loaded it.
 
 ## 2026112208 / v0.3.1 — Data & Backups: scheduled off-site copies, direct download, optional encryption
 

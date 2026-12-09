@@ -71,7 +71,8 @@ class due_soon implements tool {
 
     #[\Override]
     public function run(access $access, array $args): array {
-        global $USER;
+        global $CFG, $USER;
+        require_once($CFG->dirroot . '/calendar/lib.php');
 
         if ($access->userid() !== (int) $USER->id) {
             throw new denied_exception('not the current user');

@@ -51,6 +51,15 @@ class ai_gateway {
     }
 
     /**
+     * Whether any enabled provider offers text generation (the policy is checked separately).
+     *
+     * @return bool
+     */
+    public function provider_available(): bool {
+        return $this->manager()->is_action_available(generate_text::class);
+    }
+
+    /**
      * Why chat can't call the AI for this user, or null when it can.
      * Core does not enforce policy acceptance on the server, so we do.
      *

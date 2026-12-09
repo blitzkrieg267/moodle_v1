@@ -54,4 +54,9 @@ $callbacks = [
         'hook' => \core\hook\after_config::class,
         'callback' => \local_kreck\hook_listener::class . '::after_config',
     ],
+    [
+        // AI Assistant launcher and drawer (only where the assistant can answer this user).
+        'hook' => \core\hook\output\before_footer_html_generation::class,
+        'callback' => \local_kreck\chat\ui::class . '::before_footer',
+    ],
 ];

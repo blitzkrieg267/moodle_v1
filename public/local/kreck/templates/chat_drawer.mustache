@@ -1,0 +1,75 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_kreck/chat_drawer
+
+    The KRECK AI Assistant launcher button and (initially hidden) chat panel.
+
+    Context variables required for this template:
+    * title - Panel heading
+    * open - Accessible label of the launcher button
+    * close - Accessible label of the close button
+    * newchat - Label of the "new chat" button
+    * placeholder - Textarea placeholder
+    * send - Label of the send button
+    * disclaimer - Short AI accuracy notice
+    * maxlength - Maximum characters per message
+
+    Example context (json):
+    {
+        "title": "KRECK Assistant",
+        "open": "Open the KRECK Assistant",
+        "close": "Close the assistant",
+        "newchat": "New chat",
+        "placeholder": "Ask a question...",
+        "send": "Send",
+        "disclaimer": "AI-generated answers can be wrong.",
+        "maxlength": 1000
+    }
+}}
+<div class="kreck-chat" data-region="kreck-chat">
+    <button type="button" class="kreck-chat-launcher btn btn-primary" data-action="kreck-chat-open"
+            aria-expanded="false" aria-controls="kreck-chat-panel" aria-label="{{open}}" title="{{open}}">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22">
+            <path fill="currentColor" d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm3 5v2h10V8H7zm0 4v2h7v-2H7z"/>
+        </svg>
+        <span class="kreck-chat-launcher-label">{{title}}</span>
+    </button>
+    <section id="kreck-chat-panel" class="kreck-chat-panel" role="dialog" aria-modal="false"
+             aria-labelledby="kreck-chat-title" data-region="kreck-chat-panel" hidden>
+        <header class="kreck-chat-header">
+            <h2 id="kreck-chat-title" class="kreck-chat-title">{{title}}</h2>
+            <div class="kreck-chat-header-actions">
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-action="kreck-chat-new">{{newchat}}</button>
+                <button type="button" class="btn btn-sm btn-link kreck-chat-close" data-action="kreck-chat-close"
+                        aria-label="{{close}}" title="{{close}}">
+                    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18">
+                        <path fill="currentColor" d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6z"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+        <div class="kreck-chat-log" data-region="kreck-chat-log" role="log" aria-live="polite" aria-relevant="additions"></div>
+        <form class="kreck-chat-form" data-region="kreck-chat-form" autocomplete="off">
+            <label for="kreck-chat-input" class="sr-only visually-hidden">{{placeholder}}</label>
+            <textarea id="kreck-chat-input" class="form-control kreck-chat-input" rows="2" maxlength="{{maxlength}}"
+                      placeholder="{{placeholder}}" data-region="kreck-chat-input"></textarea>
+            <button type="submit" class="btn btn-primary kreck-chat-send" data-action="kreck-chat-send">{{send}}</button>
+        </form>
+        <p class="kreck-chat-disclaimer">{{disclaimer}}</p>
+    </section>
+</div>
