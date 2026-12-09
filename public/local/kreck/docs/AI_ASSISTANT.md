@@ -102,7 +102,7 @@ information".
 
 | Symptom | Check |
 |---|---|
-| No launcher button | Setting off; no provider with *Generate text* enabled; role not served (teacher/parent); capability prohibited; guest; page layout excluded; purge caches after install/upgrade |
+| No launcher button | **First open *Site administration > Plugins > Local plugins > KRECK*: the "Is the AI Assistant ready?" box lists what is missing, with the fix.** Typically: setting off; no provider with *Generate text* enabled; role not served (teacher/parent); capability prohibited; guest; page layout excluded; purge caches after install/upgrade |
 | "No AI provider is set up" | Add/enable a provider instance and the Generate text action |
 | Policy dialog every time | Policy acceptance is stored per user by core; check the AI policy register |
 | "could not answer right now" | Provider error or timeout: see *AI usage report* and the web server log; check API key and model |

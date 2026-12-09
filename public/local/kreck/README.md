@@ -44,7 +44,7 @@ clean API and web services so the school system, the mobile app and the
 
 ## Install
 
-Installer label: **KRECK MicroLearn data** (`local_kreck`, release `0.4.0`).
+Installer label: **KRECK MicroLearn data** (`local_kreck`, release `0.4.1`).
 
 Upload the zip via **Site administration → Plugins → Install plugins**
 (type: *Local*), or drop the `kreck` folder into `‹moodleroot›/local/`, then run

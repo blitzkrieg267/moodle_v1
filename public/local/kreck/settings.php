@@ -143,6 +143,11 @@ if ($hassiteconfig) {
         get_string('chatsettings', 'local_kreck'),
         get_string('chatsettings_desc', 'local_kreck')
     ));
+    $settings->add(new admin_setting_heading(
+        'local_kreck/chatstatus',
+        get_string('chatstatus_title', 'local_kreck'),
+        $ADMIN->fulltree ? \local_kreck\chat\status::html() : ''
+    ));
     $settings->add(new admin_setting_configcheckbox(
         'local_kreck/chatenabled',
         get_string('chatenabled', 'local_kreck'),
