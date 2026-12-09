@@ -1,0 +1,14 @@
+{
+  "id": "chatcmpl-abc123",
+  "object": "chat.completion",
+  "created": 1796849816,
+  "model": "claude-haiku-5-5",
+  "choices": [
+    {
+      "index": 0,
+      "message": {"role": "assistant", "content": "Hello from OpenCode."},
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {"prompt_tokens": 23, "completion_tokens": 7, "cost": 0.0001}
+}

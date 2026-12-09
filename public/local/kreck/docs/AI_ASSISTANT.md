@@ -30,8 +30,10 @@ Example questions: "What is due this week?", "How am I doing in Mathematics?", "
 
 ## 2. Set-up (administrator)
 
-1. **Configure an AI provider.** *Site administration > General > AI > AI providers*: add a provider instance and
-   enable the **Generate text** action. (Core, not KRECK, stores the API key and decides which models are used.)
+1. **Configure an AI provider.** *Site administration > General > AI > AI providers*: add a provider instance, press
+   *Enable* beside it, and make sure the **Generate text** action is on. (Core, not KRECK, stores the API key and decides
+   which models are used.) The tree also contains an **OpenCode** provider (`ai/provider/opencode`, a separate plugin):
+   choose *OpenCode*, paste an OpenCode API key and that is all; see its `README.md`.
 2. **Set the provider's system instruction** for Generate text. Moodle's default asks for plain text with no
    markdown. KRECK's prompts already ask for short, plain, friendly answers; the chat window shows simple lists and
    `**bold**` but never HTML. Leave the default or keep your own instruction short.
